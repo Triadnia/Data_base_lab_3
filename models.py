@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, Enum, Date, Time, ForeignKey
+from sqlalchemy import Column, Integer, String, Float, Enum, Date, Time, ForeignKey, Boolean
 from sqlalchemy.orm import declarative_base, relationship
 
 Base = declarative_base()
@@ -26,5 +26,7 @@ class WindRecord(Base):
         Enum("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", name="winddirectionenum"), 
         nullable=True
     )
+
+    is_safe_to_go = Column(Boolean, nullable=True)
 
     weather = relationship("WeatherRecord", back_populates="wind_info")
