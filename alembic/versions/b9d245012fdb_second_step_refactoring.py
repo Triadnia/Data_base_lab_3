@@ -9,7 +9,6 @@ from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
-from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
 revision: str = 'b9d245012fdb'
@@ -26,7 +25,7 @@ def upgrade() -> None:
     sa.Column('weather_id', sa.Integer(), nullable=False),
     sa.Column('wind_kph', sa.Float(), nullable=True),
     sa.Column('wind_degree', sa.Integer(), nullable=True),
-    sa.Column('wind_direction', postgresql.ENUM('N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', name='winddirectionenum', create_type=False), nullable=True),
+    sa.Column('wind_direction', sa.Enum('N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', name='winddirectionenum', create_type=False), nullable=True),
     sa.ForeignKeyConstraint(['weather_id'], ['weather_data.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('weather_id')

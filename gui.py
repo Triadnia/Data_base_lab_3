@@ -5,7 +5,8 @@ from sqlalchemy.orm import sessionmaker
 from datetime import datetime
 from models import WeatherRecord, WindRecord
 
-DB_URL = "postgresql://lab_user:lab_password@localhost:5432/lab3_db"
+#DB_URL = "postgresql://lab_user:lab_password@localhost:5432/lab3_db"
+DB_URL = "mysql+pymysql://root:Lololoshka9878!@localhost:3306/lab3_mysql"
 engine = create_engine(DB_URL)
 Session = sessionmaker(bind=engine)
 

@@ -8,7 +8,7 @@ class WeatherRecord(Base):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     
-    country = Column(String, nullable=False)
+    country = Column(String(100), nullable=False)
     last_updated = Column(Date, nullable=False)
     sunrise = Column(Time, nullable=True)
 
